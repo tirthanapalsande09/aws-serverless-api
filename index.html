@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Serverless API Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            margin: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #232f3e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #result {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Serverless API</h1>
+
+    <p>Powered by AWS Lambda</p>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+    >
+
+    <br>
+
+    <button onclick="callAPI()">
+        Send Request
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+async function callAPI() {
+
+    const name = document.getElementById("name").value;
+
+    const apiURL = "YOUR_API_URL";
+
+    document.getElementById("result").innerText =
+        "Loading...";
+
+    try {
+
+        const response = await fetch(
+            apiURL + "?name=" + encodeURIComponent(name)
+        );
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("result").innerText =
+            data.message;
+
+    } catch (error) {
+
+        document.getElementById("result").innerText =
+            "Error connecting to API. Check your configuration.";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
